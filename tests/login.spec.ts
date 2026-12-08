@@ -9,7 +9,7 @@ test.describe('Вхід до системи', () => {
     await loginPage.open();
   });
 
-  test('користувач із коректними даними потрапляє до каталогу', async ({ page, loginPage, catalog }) => {
+  test('користувач із коректними даними потрапляє до каталогу', { tag: '@smoke' }, async ({ page, loginPage, catalog }) => {
     await loginPage.loginAs(USERS.standard.username, USERS.standard.password);
     await expect(page).toHaveURL(/inventory\.html/);
     await expect(catalog.title).toHaveText('Products');
