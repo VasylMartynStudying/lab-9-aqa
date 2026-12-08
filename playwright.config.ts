@@ -13,8 +13,10 @@ export default defineConfig({
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
-  retries: 0,
-  reporter: [['html', { open: 'never' }], ['list']],
+  // У конвеєрі (CI=true): повторні спроби та заборона test.only
+  retries: process.env.CI ? 2 : 0,
+  forbidOnly: !!process.env.CI,
+  reporter: [['list'], ['html', { open: 'never' }], ['allure-playwright']],
   use: {
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
