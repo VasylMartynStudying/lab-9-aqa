@@ -16,20 +16,28 @@ test.describe('Варіант 3. Огляд замовлення', () => {
     test(`${title}: позиції та підсумки відповідають доданим товарам`, async ({
       page, inventoryPage, cartPage, checkoutPage, overviewPage,
     }) => {
-      const added = await inventoryPage.addProducts(pick());
-      await inventoryPage.header.openCart();
-      await cartPage.checkout();
-      await checkoutPage.fillCustomer(makeCustomer());
+      const added = await test.step('Додати товари до кошика', () =>
+        inventoryPage.addProducts(pick()));
 
-      await expect(page).toHaveURL(/checkout-step-two/);
-      await expect(overviewPage.itemNames).toHaveText(added.map((l) => l.name));
-      await expect(overviewPage.itemPrices).toHaveText(added.map((l) => formatCents(l.cents)));
+      await test.step('Перейти до огляду замовлення', async () => {
+        await inventoryPage.header.openCart();
+        await cartPage.checkout();
+        await checkoutPage.fillCustomer(makeCustomer());
+        await expect(page).toHaveURL(/checkout-step-two/);
+      });
 
-      const expected = expectedTotals(added);
-      const { summary } = overviewPage;
-      await expect(summary.itemTotal).toHaveText(`Item total: ${formatCents(expected.itemTotal)}`);
-      await expect(summary.tax).toHaveText(`Tax: ${formatCents(expected.tax)}`);
-      await expect(summary.total).toHaveText(`Total: ${formatCents(expected.total)}`);
+      await test.step('Перевірити позиції замовлення', async () => {
+        await expect(overviewPage.itemNames).toHaveText(added.map((l) => l.name));
+        await expect(overviewPage.itemPrices).toHaveText(added.map((l) => formatCents(l.cents)));
+      });
+
+      await test.step('Перевірити суму, податок і загальну вартість', async () => {
+        const expected = expectedTotals(added);
+        const { summary } = overviewPage;
+        await expect(summary.itemTotal).toHaveText(`Item total: ${formatCents(expected.itemTotal)}`);
+        await expect(summary.tax).toHaveText(`Tax: ${formatCents(expected.tax)}`);
+        await expect(summary.total).toHaveText(`Total: ${formatCents(expected.total)}`);
+      });
     });
   }
 
