@@ -10,6 +10,8 @@ const authFile = '.auth/standard.json';
 
 export default defineConfig({
   testDir: './tests',
+  // Тег із номером шарду: за ним в об'єднаному звіті видно, де виконувався тест
+  tag: process.env.SHARD ? `@shard-${process.env.SHARD}` : undefined,
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
