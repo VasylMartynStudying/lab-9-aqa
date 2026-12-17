@@ -11,6 +11,7 @@ export default defineConfig(
   { languageOptions: { globals: globals.node } },
   {
     files: ['tests/**/*.ts', 'experiments/**/*.ts'],
+    ignores: ['tests/unit/**'],
     extends: [playwright.configs['flat/recommended']],
     rules: {
       // Фікстура Playwright без залежностей оголошується як async ({}, use)

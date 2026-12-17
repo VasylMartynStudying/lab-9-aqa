@@ -5,11 +5,13 @@ const sauce = {
   // На Swag Labs тестовий атрибут називається data-test, а не data-testid
   testIdAttribute: 'data-test',
 };
-const internet = { baseURL: 'https://the-internet.herokuapp.com' };
+const internet = { baseURL: process.env.API_BASE_URL ?? 'https://the-internet.herokuapp.com' };
 const authFile = '.auth/standard.json';
 
 export default defineConfig({
   testDir: './tests',
+  // tests/unit виконує Vitest
+  testIgnore: /unit\//,
   // Тег із номером шарду: за ним в об'єднаному звіті видно, де виконувався тест
   tag: process.env.SHARD ? `@shard-${process.env.SHARD}` : undefined,
   timeout: 45_000,
@@ -29,15 +31,21 @@ export default defineConfig({
     { name: 'setup', testMatch: /auth\.setup\.ts/, use: { ...sauce } },
     {
       name: 'chromium',
-      testIgnore: /internet\//,
+      testIgnore: /(internet|unit|api)\//,
       use: { ...devices['Desktop Chrome'], ...sauce, storageState: authFile },
       dependencies: ['setup'],
     },
     {
       name: 'firefox',
-      testIgnore: /internet\//,
+      testIgnore: /(internet|unit|api)\//,
       use: { ...devices['Desktop Firefox'], ...sauce, storageState: authFile },
       dependencies: ['setup'],
+    },
+    // API-рівень: запити без браузера до The Internet
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: { ...internet },
     },
     // The Internet (набір лабораторної роботи № 7): автентифікація не потрібна
     {

@@ -22,6 +22,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npx tsc --noEmit
+      # Модульні тести (Vitest): без браузера, секунди
+      - run: npm run test:unit
 
   # Рівень 2: димовий набір
   smoke:

@@ -7,5 +7,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["tests", "experiments", "*.ts"]
+  "include": ["src", "tests", "experiments", "*.ts"]
 }

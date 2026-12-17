@@ -1,0 +1,62 @@
+[
+  {
+    "value": "O'Brien",
+    "reason": "прямий апостроф ASCII (U+0027)"
+  },
+  {
+    "value": "O’Brien",
+    "reason": "типографський апостроф (U+2019)"
+  },
+  {
+    "value": "D`Arcy",
+    "reason": "гравіс замість апострофа"
+  },
+  {
+    "value": "Сидоренко-Мельник",
+    "reason": "подвійне прізвище через дефіс"
+  },
+  {
+    "value": "Smith - Jones",
+    "reason": "дефіс з пробілами навколо"
+  },
+  {
+    "value": "van der Berg",
+    "reason": "кілька слів із пробілами"
+  },
+  {
+    "value": " Коваль ",
+    "reason": "пробіли на початку й у кінці"
+  },
+  {
+    "value": "   ",
+    "reason": "лише пробіли"
+  },
+  {
+    "value": "",
+    "reason": "порожнє значення"
+  },
+  {
+    "value": "Kovalenko2",
+    "reason": "цифра в кінці прізвища"
+  },
+  {
+    "value": "12345",
+    "reason": "лише цифри"
+  },
+  {
+    "value": "Іваненко😀",
+    "reason": "емодзі в кінці"
+  },
+  {
+    "value": "Müller-Łukasiewicz",
+    "reason": "діакритика й спеціальні літери"
+  },
+  {
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "reason": "дуже довге значення (300 символів)"
+  },
+  {
+    "value": "<script>alert(1)</script>",
+    "reason": "HTML-розмітка в полі"
+  }
+]
