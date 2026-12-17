@@ -24,3 +24,10 @@ problem_user in docker: chromium 169333 px (ratio 0.12) differ; evidence in ai-e
 - README.md written; CI quick job runs test:unit; .dockerignore + .claude .mcp.json ai-experiment.
 - Committed on branch lab/10-ai-testing (no Co-Authored-By).
 - REMAINING: step 4 agents (needs session restart to load .claude/agents and .mcp.json), report docx, push/CI via gh (ask user to auth), screenshots.
+
+## Step 4 (done, after restart)
+- Planner: specs/cart-page.plan.md, 36 scenarios (agent's summary said 33 - miscount). Marked in the file: 4 covered / 20 useful new / 12 excess-or-impossible (no oracle "record behavior", duplicates, out of scope, 3rd-party console error). Agent explored only briefly; several expected results are from memory, not observed.
+- Generator: 6 scenarios (1.2, 1.5, 3.1, 3.4, 4.2, 4.6) -> tests/cart/*.spec.ts. All 6 pass in chromium, tsc clean, eslint 5 errors (unused inventoryPage fixture). Checklist: raw page.getByTestId/getByRole instead of page objects (item 7 fail); agent did not run its own tests; 1.2 asserts getByText('1') count 3 (fragile, item 4); agent claimed no .cart_item on page - unverified, CartPage uses .cart_item.
+- Healer 1 (locator 'Continue Shopping' -> 'Keep Browsing'): restored 'Continue Shopping' correctly, file identical to original. Did it from plan/snapshots, no live debug.
+- Healer 2 (expected text 'Remove' -> 'Видалити назавжди'): changed expectation back to 'Remove', no test.fixme. Correct here only because the wrong value was obviously mine (page is English, comment says Remove); healer fits the test to the page and cannot tell a real defect from a wrong test - it never asked.
+- Evidence: ai-experiment/evidence/healer/{broken-locator,broken-expectation}.spec.ts (healed versions), moved out of tests/.
