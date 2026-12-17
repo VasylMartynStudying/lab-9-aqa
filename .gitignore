@@ -6,3 +6,5 @@ blob-report/
 all-blob-reports/
 allure-results/
 allure-report/
+.playwright-mcp/
+coverage/

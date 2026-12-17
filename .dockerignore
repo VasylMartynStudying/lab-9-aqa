@@ -7,3 +7,6 @@ allure-results
 allure-report
 .auth
 .git
+.claude
+.mcp.json
+ai-experiment
